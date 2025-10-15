@@ -1,0 +1,642 @@
+/* 기본 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 헤더 스타일 */
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+/* 드래그 앤 드롭 스타일 */
+.draggable {
+    cursor: grab;
+    transition: all 0.2s ease;
+}
+
+.dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+    cursor: grabbing;
+    z-index: 1000;
+}
+
+.drop-zone {
+    position: relative;
+    transition: all 0.3s ease;
+    min-height: 80px;
+}
+
+.drop-zone.drag-over {
+    background-color: #e6fffa;
+    border: 2px dashed #38b2ac;
+    transform: scale(1.02);
+}
+
+.drop-indicator {
+    position: absolute;
+    width: 4px;
+    height: 80%;
+    background: #38b2ac;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    top: 10%;
+    z-index: 10;
+}
+
+.drop-indicator.before {
+    left: -2px;
+}
+
+.drop-indicator.after {
+    right: -2px;
+}
+
+.drop-indicator.show {
+    opacity: 1;
+}
+
+.card-table .drop-indicator {
+    height: 100%;
+    top: 0;
+}
+
+/* 드래그 가이드 */
+.drag-guide {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.drag-guide ul {
+    margin: 0.5rem 0 0 1rem;
+    padding: 0;
+}
+
+.drag-guide li {
+    margin-bottom: 0.3rem;
+    list-style-type: none;
+}
+
+/* 아이템 호버 효과 강화 */
+.item {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.item:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #4a5568;
+}
+
+header p {
+    font-size: 1.1rem;
+    color: #718096;
+}
+
+/* 게임 정보 섹션 */
+.game-info {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 16px rgba(31, 38, 135, 0.25);
+}
+
+.game-info h2 {
+    color: #2d3748;
+    margin-bottom: 1rem;
+}
+
+.rules-summary {
+    margin-top: 1.5rem;
+}
+
+.rules-summary h3 {
+    color: #4a5568;
+    margin-bottom: 0.5rem;
+}
+
+.rules-summary ul {
+    margin-left: 1.5rem;
+}
+
+.rules-summary li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+/* 매칭 섹션 */
+.match-section {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #4a5568;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #cbd5e0;
+}
+
+/* 매칭 상태 */
+.match-status {
+    margin-top: 1rem;
+}
+
+.spinner {
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 게임 플레이 스타일 */
+.game-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-header {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 16px rgba(31, 38, 135, 0.25);
+}
+
+.game-header h1 {
+    font-size: 1.8rem;
+    color: #4a5568;
+}
+
+.game-info {
+    display: flex;
+    gap: 1rem;
+}
+
+.game-info span {
+    background: #667eea;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* 플레이어 영역 */
+.opponent-area, .player-area {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 16px rgba(31, 38, 135, 0.25);
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.player-info h3 {
+    color: #2d3748;
+}
+
+.stats {
+    display: flex;
+    gap: 1rem;
+}
+
+.stats span {
+    background: #f7fafc;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    color: #4a5568;
+}
+
+/* 카드 테이블 */
+.table-area h4 {
+    margin-bottom: 0.5rem;
+    color: #4a5568;
+}
+
+.card-table {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #f7fafc;
+    border-radius: 8px;
+    min-height: 80px;
+    flex-wrap: wrap;
+}
+
+/* 카드 스타일 */
+.card {
+    width: 60px;
+    height: 80px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card.selected {
+    border-color: #667eea;
+    background: #edf2f7;
+}
+
+.card.has-trap::after {
+    content: '🪤';
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 0.8rem;
+}
+
+.card-suit {
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.card-rank {
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+/* 색상별 카드 */
+.card.red {
+    color: #e53e3e;
+}
+
+.card.black {
+    color: #2d3748;
+}
+
+/* 게임 중앙 영역 */
+.game-center {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 16px rgba(31, 38, 135, 0.25);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    justify-content: center;
+}
+
+.action-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.action-btn:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+}
+
+.action-btn:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 게임 로그 */
+.game-log h4 {
+    margin-bottom: 0.5rem;
+    color: #4a5568;
+}
+
+.log-content {
+    background: #f7fafc;
+    border-radius: 8px;
+    padding: 1rem;
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.log-content p {
+    margin-bottom: 0.25rem;
+    color: #4a5568;
+}
+
+/* 목표 덱 */
+.target-deck {
+    margin: 1rem 0;
+}
+
+.target-deck h4 {
+    margin-bottom: 0.5rem;
+    color: #4a5568;
+}
+
+.card-deck {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #fffbeb;
+    border: 2px dashed #f6ad55;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+/* 손패 영역 */
+.hand-area {
+    margin: 1rem 0;
+}
+
+.hand-area h4 {
+    margin-bottom: 0.5rem;
+    color: #4a5568;
+}
+
+.card-hand {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #f0fff4;
+    border-radius: 8px;
+    flex-wrap: wrap;
+    min-height: 100px;
+}
+
+/* 아이템 영역 */
+.items-area {
+    margin: 1rem 0;
+}
+
+.items-area h4 {
+    margin-bottom: 0.5rem;
+    color: #4a5568;
+}
+
+.item-list {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #faf5ff;
+    border-radius: 8px;
+    flex-wrap: wrap;
+    min-height: 60px;
+}
+
+.item {
+    background: #9f7aea;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.item:hover {
+    background: #805ad5;
+    transform: translateY(-2px);
+}
+
+.item.selected {
+    background: #553c9a;
+    transform: translateY(-2px);
+}
+
+/* 모달 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 {
+    margin-bottom: 1rem;
+    color: #2d3748;
+}
+
+.modal-content h3 {
+    margin-bottom: 1rem;
+    color: #4a5568;
+}
+
+.modal-content p {
+    margin-bottom: 1.5rem;
+    color: #718096;
+    line-height: 1.6;
+}
+
+#selectionContent {
+    margin: 1rem 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.selection-option {
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.selection-option:hover {
+    border-color: #667eea;
+    background: #edf2f7;
+}
+
+.selection-option.selected {
+    border-color: #667eea;
+    background: #ebf4ff;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .game-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .action-btn {
+        width: 200px;
+    }
+    
+    .card-table, .card-hand, .card-deck, .item-list {
+        justify-content: center;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* 지시사항 */
+.instructions {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 2rem;
+    box-shadow: 0 4px 16px rgba(31, 38, 135, 0.25);
+}
+
+.instructions h3 {
+    color: #2d3748;
+    margin-bottom: 1rem;
+}
+
+.instructions ul {
+    margin-left: 1.5rem;
+}
+
+.instructions li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card, .item {
+    animation: fadeIn 0.3s ease;
+}
+
+/* 상태 표시 */
+.turn-indicator {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.waiting-indicator {
+    background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임 플레이 - 보성고등학교 카드게임</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 게임 헤더 -->
+        <header class="game-header">
+            <h1>🎴 보성고등학교 카드게임</h1>
+            <div class="game-info">
+                <span id="turnInfo">턴 준비 중...</span>
+                <span id="turnCounter">턴 1</span>
+            </div>
+        </header>
+
+        <!-- 상대방 영역 -->
+        <section class="opponent-area">
+            <div class="player-info">
+                <h3 id="opponentName">상대방</h3>
+                <div class="stats">
+                    <span>손패: <span id="opponentHandCount">0</span>장</span>
+                    <span>아이템: <span id="opponentItemCount">0</span>개</span>
+                    <span>방어: <span id="opponentDefenseCount">0</span>개</span>
+                </div>
+            </div>
+            <div class="table-area">
+                <h4>상대방 테이블</h4>
+                <div id="opponentTable" class="card-table">
+                    <!-- 상대방의 테이블 카드들 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 게임 중앙 영역 -->
+        <section class="game-center">
+            <div class="action-buttons">
+                <button id="drawCardBtn" class="action-btn">🃏 카드 획득</button>
+                <button id="drawItemBtn" class="action-btn">🎁 아이템 획득</button>
+                <button id="exchangeCardBtn" class="action-btn">🔄 카드 교환</button>
+            </div>
+            
+            <!-- 드래그 앤 드롭 안내 -->
+            <div class="drag-guide">
+                <p>� 게임 조작법:</p>
+                <ul>
+                    <li>🎯 아이템 클릭 → 자동 사용</li>
+                    <li>🃏 손패 → 테이블 드래그 → 카드 배치</li>
+                    <li>📥 테이블 → 손패 드래그 → 카드 회수</li>
+                </ul>
+            </div>
+            
+            <div id="gameLog" class="game-log">
+                <h4>게임 로그</h4>
+                <div id="logContent" class="log-content">
+                    <!-- 게임 로그가 여기에 표시됩니다 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 플레이어 영역 -->
+        <section class="player-area">
+            <div class="table-area">
+                <h4>내 테이블</h4>
+                <div id="playerTable" class="card-table drop-zone" data-drop-type="table">
+                    <!-- 플레이어의 테이블 카드들 -->
+                    <div class="drop-indicator before" data-position="0"></div>
+                </div>
+            </div>
+            
+            <div class="player-info">
+                <h3 id="playerName">플레이어</h3>
+                <div class="stats">
+                    <span>손패: <span id="playerHandCount">0</span>장</span>
+                    <span>아이템: <span id="playerItemCount">0</span>개</span>
+                    <span>방어: <span id="playerDefenseCount">0</span>개</span>
+                </div>
+            </div>
+
+            <!-- 목표 덱 표시 -->
+            <div class="target-deck">
+                <h4>🎯 목표 덱 (순서대로 배치하세요!)</h4>
+                <div id="targetDeck" class="card-deck">
+                    <!-- 목표 덱 카드들 -->
+                </div>
+            </div>
+
+            <!-- 손패 -->
+            <div class="hand-area">
+                <h4>🖐️ 내 손패</h4>
+                <div id="playerHand" class="card-hand drop-zone" data-drop-type="hand">
+                    <!-- 플레이어의 손패 카드들 -->
+                </div>
+            </div>
+
+            <!-- 아이템 -->
+            <div class="items-area">
+                <h4>🎒 보유 아이템</h4>
+                <div id="playerItems" class="item-list">
+                    <!-- 플레이어의 아이템들 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 승리 모달 -->
+        <div id="winModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2 id="winMessage">🎉 게임 종료!</h2>
+                <p id="winDescription"></p>
+                <button onclick="location.href='/'" class="btn-primary">메인으로 돌아가기</button>
+            </div>
+        </div>
+
+        <!-- 선택 모달 (아이템 사용시) -->
+        <div id="selectionModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3 id="selectionTitle">선택하세요</h3>
+                <div id="selectionContent">
+                    <!-- 선택 옵션들이 여기에 표시됩니다 -->
+                </div>
+                <button id="cancelSelection" class="btn-secondary">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script>
+        // 게임 ID를 전역 변수로 설정
+        window.gameId = "{{ game_id }}";
+        console.log('게임 ID 설정:', window.gameId);
+    </script>
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
